@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: egairline
+  datasource:
+    url: jdbc:postgresql://localhost:5432/egairline
+    username: postgres
+    password: elgrandeabdo1
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+auth:
+  jwt:
+    secret: ${AUTH_JWT_SECRET}
+    expiration-minutes: ${AUTH_JWT_EXPIRATION_MINUTES:120}

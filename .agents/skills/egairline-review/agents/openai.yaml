@@ -1,0 +1,4 @@
+display_name: EGAairline Review
+short_description: Checklist-based review against EGAairline architecture and cross-stack rules.
+allow_implicit_invocation: false
+brand_color: "#5b6470"

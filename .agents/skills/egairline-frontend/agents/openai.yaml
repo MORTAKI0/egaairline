@@ -1,0 +1,4 @@
+display_name: EGAairline Frontend
+short_description: Angular feature-based frontend implementation rules and workflow.
+allow_implicit_invocation: true
+brand_color: "#dd4b1f"

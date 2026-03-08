@@ -1,0 +1,4 @@
+display_name: EGAairline Backend
+short_description: Spring Boot modular monolith backend implementation rules and workflow.
+allow_implicit_invocation: true
+brand_color: "#0b5fff"
