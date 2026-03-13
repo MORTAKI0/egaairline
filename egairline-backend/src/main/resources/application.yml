@@ -22,5 +22,5 @@ management:
 
 auth:
   jwt:
-    secret: ${AUTH_JWT_SECRET}
+    secret: ${AUTH_JWT_SECRET:egairline-local-dev-jwt-secret-key-2026-secure}
     expiration-minutes: ${AUTH_JWT_EXPIRATION_MINUTES:120}
