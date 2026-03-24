@@ -1,0 +1,268 @@
+.hero {
+  width: min(1160px, calc(100% - 2rem));
+  margin: 0 auto;
+  min-height: 690px;
+  padding: 2.5rem 0 8.5rem;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  color: white;
+  overflow: hidden;
+}
+
+.watermark {
+  position: absolute;
+  inset: 7.25rem 0 auto;
+  text-align: center;
+  font-size: clamp(4.75rem, 15vw, 11rem);
+  line-height: 1;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.05);
+  pointer-events: none;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1.2rem;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--ega-sky);
+}
+
+.hero-copy h1 {
+  margin: 0;
+  max-width: 8ch;
+  font-size: clamp(3.2rem, 6vw, 5.4rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.summary {
+  margin: 0;
+  max-width: 28rem;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding-top: 0.4rem;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 140px;
+  border-radius: 999px;
+  padding: 0.95rem 1.3rem;
+  font-weight: 700;
+}
+
+.primary {
+  background: white;
+  color: var(--ega-navy);
+}
+
+.secondary {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: white;
+}
+
+.hero-visual {
+  position: relative;
+  min-height: 520px;
+  display: grid;
+  place-items: center;
+}
+
+.plane-orbit {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+}
+
+.orbit-large {
+  width: min(600px, 100%);
+  aspect-ratio: 1;
+}
+
+.orbit-small {
+  width: min(420px, 72%);
+  aspect-ratio: 1;
+}
+
+.plane-shadow {
+  position: absolute;
+  width: 240px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0) 72%);
+  transform: translateY(110px);
+  filter: blur(12px);
+}
+
+.plane {
+  position: relative;
+  width: 290px;
+  height: 300px;
+  border-radius: 54% 54% 46% 46%;
+  background: linear-gradient(180deg, #ffffff 0%, #dfe8ff 100%);
+  clip-path: polygon(45% 0%, 55% 0%, 68% 20%, 77% 69%, 58% 97%, 42% 97%, 23% 69%, 32% 20%);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+  transform: rotate(28deg);
+}
+
+.wing,
+.tail,
+.engine {
+  position: absolute;
+  display: block;
+  background: linear-gradient(180deg, #fdfdff 0%, #d7e2ff 100%);
+}
+
+.wing {
+  top: 122px;
+  width: 175px;
+  height: 46px;
+  border-radius: 24px;
+}
+
+.wing-left {
+  left: -118px;
+  transform: rotate(-16deg);
+}
+
+.wing-right {
+  right: -118px;
+  transform: rotate(16deg);
+}
+
+.tail {
+  top: 34px;
+  left: 116px;
+  width: 56px;
+  height: 84px;
+  clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+}
+
+.engine {
+  top: 150px;
+  width: 34px;
+  height: 62px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #cfdcff 0%, #eef3ff 100%);
+}
+
+.engine-left {
+  left: -18px;
+}
+
+.engine-right {
+  right: -18px;
+}
+
+.city-pill {
+  position: absolute;
+  bottom: 72px;
+  padding: 0.8rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.city-left {
+  left: 4%;
+}
+
+.city-right {
+  right: 8%;
+}
+
+@media (max-width: 980px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    min-height: unset;
+  }
+
+  .hero-copy {
+    justify-items: center;
+  }
+
+  .hero-copy h1,
+  .summary {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    width: min(100% - 1.5rem, 1160px);
+    padding-bottom: 7rem;
+  }
+
+  .hero-visual {
+    min-height: 390px;
+  }
+
+  .plane {
+    width: 220px;
+    height: 228px;
+  }
+
+  .wing {
+    top: 94px;
+    width: 130px;
+    height: 34px;
+  }
+
+  .wing-left {
+    left: -88px;
+  }
+
+  .wing-right {
+    right: -88px;
+  }
+
+  .tail {
+    top: 25px;
+    left: 88px;
+    width: 44px;
+    height: 62px;
+  }
+
+  .engine {
+    top: 113px;
+    height: 48px;
+  }
+
+  .watermark {
+    top: 9rem;
+    letter-spacing: 0.18em;
+  }
+
+  .city-pill {
+    bottom: 16px;
+    font-size: 0.88rem;
+  }
+}

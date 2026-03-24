@@ -1,0 +1,43 @@
+.footer {
+  width: min(1160px, calc(100% - 2rem));
+  margin: 5.5rem auto 0;
+  padding: 2.2rem 0 3rem;
+  border-top: 1px solid rgba(8, 21, 61, 0.08);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.brand-block strong {
+  display: block;
+  margin-bottom: 0.65rem;
+  color: var(--ega-navy);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.brand-block p {
+  margin: 0;
+  max-width: 30rem;
+  color: var(--ega-text-soft);
+  line-height: 1.7;
+}
+
+nav {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--ega-text-soft);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .footer {
+    width: min(100% - 1.5rem, 1160px);
+    flex-direction: column;
+  }
+}

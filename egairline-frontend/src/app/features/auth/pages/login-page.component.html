@@ -1,0 +1,58 @@
+<section class="login-shell">
+  <div class="login-content">
+    <section class="hero-panel">
+      <div class="hero-overlay" aria-hidden="true">
+        <span class="hero-orb primary"></span>
+        <span class="hero-orb secondary"></span>
+        <span class="hero-grid"></span>
+      </div>
+
+      <header class="brand-lockup">
+        <div class="brand-mark">EGA</div>
+        <div class="brand-copy">
+          <p>Enterprise access</p>
+          <span>EGAairline platform</span>
+        </div>
+      </header>
+
+      <div class="hero-copy">
+        <p class="hero-kicker">Secure operations hub</p>
+        <h1>Keep flight, booking, and admin workflows in one trusted control surface.</h1>
+        <p class="hero-supporting">
+          Protected access for the current EGAairline scope with a calmer, more focused sign-in
+          experience built for airline operations.
+        </p>
+      </div>
+
+      <div class="hero-metrics" aria-label="Platform highlights">
+        <article class="metric-card">
+          <span class="metric-value">Auth</span>
+          <p>JWT-backed login and session restore via <code>/me</code>.</p>
+        </article>
+
+        <article class="metric-card">
+          <span class="metric-value">Flights</span>
+          <p>Public browsing remains outside the protected workspace.</p>
+        </article>
+
+        <article class="metric-card">
+          <span class="metric-value">Bookings</span>
+          <p>Traveler and admin flows stay gated behind authenticated routes.</p>
+        </article>
+      </div>
+    </section>
+
+    <aside class="auth-panel">
+      <div class="auth-panel-inner">
+        <app-enterprise-login-card
+          [form]="loginForm"
+          [submitting]="isSubmitting()"
+          [submitError]="submitError()"
+          (submitForm)="submit()"
+        />
+      </div>
+
+      <app-auth-footer-links />
+    </aside>
+  </div>
+</section>
