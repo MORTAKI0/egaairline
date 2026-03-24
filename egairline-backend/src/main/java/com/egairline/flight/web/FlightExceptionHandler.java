@@ -1,5 +1,6 @@
 package com.egairline.flight.web;
 
+import com.egairline.flight.application.exception.FlightDeletionNotAllowedException;
 import com.egairline.flight.application.exception.FlightNotFoundException;
 import com.egairline.flight.application.exception.InvalidFlightDataException;
 import com.egairline.flight.web.dto.ErrorResponse;
@@ -25,6 +26,12 @@ public class FlightExceptionHandler {
     public ResponseEntity<ErrorResponse> handleInvalidFlightData(InvalidFlightDataException ex) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                 .body(new ErrorResponse("INVALID_FLIGHT_DATA", ex.getMessage()));
+    }
+
+    @ExceptionHandler(FlightDeletionNotAllowedException.class)
+    public ResponseEntity<ErrorResponse> handleFlightDeletionNotAllowed(FlightDeletionNotAllowedException ex) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(new ErrorResponse("FLIGHT_DELETION_NOT_ALLOWED", ex.getMessage()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

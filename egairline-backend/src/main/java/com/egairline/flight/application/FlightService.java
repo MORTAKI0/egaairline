@@ -2,11 +2,13 @@ package com.egairline.flight.application;
 
 import com.egairline.flight.application.command.CreateFlightCommand;
 import com.egairline.flight.application.command.UpdateFlightCommand;
+import com.egairline.flight.application.exception.FlightDeletionNotAllowedException;
 import com.egairline.flight.application.exception.FlightNotFoundException;
 import com.egairline.flight.application.exception.InvalidFlightDataException;
 import com.egairline.flight.application.model.FlightSearchCriteria;
 import com.egairline.flight.application.model.FlightView;
 import com.egairline.flight.domain.Flight;
+import com.egairline.flight.domain.FlightDeletionGuard;
 import com.egairline.flight.domain.FlightRepository;
 import com.egairline.flight.domain.FlightStatus;
 import java.math.BigDecimal;
@@ -20,9 +22,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class FlightService {
 
     private final FlightRepository flightRepository;
+    private final FlightDeletionGuard flightDeletionGuard;
 
-    public FlightService(FlightRepository flightRepository) {
+    public FlightService(FlightRepository flightRepository, FlightDeletionGuard flightDeletionGuard) {
         this.flightRepository = flightRepository;
+        this.flightDeletionGuard = flightDeletionGuard;
     }
 
     @Transactional
@@ -60,7 +64,11 @@ public class FlightService {
 
     @Transactional
     public void delete(Long id) {
-        flightRepository.delete(getExistingFlight(id));
+        Flight flight = getExistingFlight(id);
+        if (flightDeletionGuard.hasActiveBookings(id)) {
+            throw new FlightDeletionNotAllowedException("Flight with id %d has active bookings and cannot be deleted".formatted(id));
+        }
+        flightRepository.delete(flight);
     }
 
     @Transactional(readOnly = true)

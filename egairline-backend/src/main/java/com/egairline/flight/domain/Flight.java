@@ -95,6 +95,17 @@ public class Flight {
         this.status = status;
     }
 
+    public void reserveSeat() {
+        if (availableSeats <= 0) {
+            throw new IllegalStateException("No seats remain for this flight");
+        }
+        this.availableSeats -= 1;
+    }
+
+    public void releaseSeat() {
+        this.availableSeats += 1;
+    }
+
     public Long getId() {
         return id;
     }

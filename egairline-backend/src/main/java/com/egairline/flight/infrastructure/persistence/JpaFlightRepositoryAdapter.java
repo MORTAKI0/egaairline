@@ -28,6 +28,11 @@ public class JpaFlightRepositoryAdapter implements FlightRepository {
     }
 
     @Override
+    public Optional<Flight> findByIdForUpdate(Long id) {
+        return flightJpaRepository.findByIdForUpdate(id);
+    }
+
+    @Override
     public List<Flight> findAll() {
         return flightJpaRepository.findAllByOrderByDepartureTimeAsc();
     }

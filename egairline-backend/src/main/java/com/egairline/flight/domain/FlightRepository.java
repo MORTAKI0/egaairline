@@ -9,6 +9,8 @@ public interface FlightRepository {
 
     Optional<Flight> findById(Long id);
 
+    Optional<Flight> findByIdForUpdate(Long id);
+
     List<Flight> findAll();
 
     void delete(Flight flight);

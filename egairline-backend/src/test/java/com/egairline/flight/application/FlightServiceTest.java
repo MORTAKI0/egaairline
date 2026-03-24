@@ -9,11 +9,13 @@ import static org.mockito.Mockito.when;
 
 import com.egairline.flight.application.command.CreateFlightCommand;
 import com.egairline.flight.application.command.UpdateFlightCommand;
+import com.egairline.flight.application.exception.FlightDeletionNotAllowedException;
 import com.egairline.flight.application.exception.FlightNotFoundException;
 import com.egairline.flight.application.exception.InvalidFlightDataException;
 import com.egairline.flight.application.model.FlightSearchCriteria;
 import com.egairline.flight.application.model.FlightView;
 import com.egairline.flight.domain.Flight;
+import com.egairline.flight.domain.FlightDeletionGuard;
 import com.egairline.flight.domain.FlightRepository;
 import com.egairline.flight.domain.FlightStatus;
 import java.math.BigDecimal;
@@ -34,11 +36,14 @@ class FlightServiceTest {
     @Mock
     private FlightRepository flightRepository;
 
+    @Mock
+    private FlightDeletionGuard flightDeletionGuard;
+
     private FlightService flightService;
 
     @BeforeEach
     void setUp() {
-        flightService = new FlightService(flightRepository);
+        flightService = new FlightService(flightRepository, flightDeletionGuard);
     }
 
     @Test
@@ -145,6 +150,30 @@ class FlightServiceTest {
         assertThatThrownBy(() -> flightService.delete(42L))
                 .isInstanceOf(FlightNotFoundException.class)
                 .hasMessage("Flight with id 42 was not found");
+    }
+
+    @Test
+    void deleteBlockedWhenFlightHasActiveBookings() {
+        Flight existingFlight = new Flight(
+                "AT100",
+                "CASABLANCA",
+                "PARIS",
+                LocalDateTime.of(2026, 4, 15, 8, 30),
+                LocalDateTime.of(2026, 4, 15, 11, 15),
+                new BigDecimal("199.99"),
+                150,
+                FlightStatus.SCHEDULED
+        );
+        ReflectionTestUtils.setField(existingFlight, "id", 42L);
+
+        when(flightRepository.findById(42L)).thenReturn(Optional.of(existingFlight));
+        when(flightDeletionGuard.hasActiveBookings(42L)).thenReturn(true);
+
+        assertThatThrownBy(() -> flightService.delete(42L))
+                .isInstanceOf(FlightDeletionNotAllowedException.class)
+                .hasMessage("Flight with id 42 has active bookings and cannot be deleted");
+
+        verify(flightRepository, never()).delete(any());
     }
 
     @Test
