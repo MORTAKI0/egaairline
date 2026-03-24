@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
 import { LoginFormControls, LoginFormGroup } from '../models/login-form.utils';
 
 @Component({
   selector: 'app-enterprise-login-card',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   template: `
     <section class="login-surface">
       <div class="card-header">
@@ -14,6 +15,10 @@ import { LoginFormControls, LoginFormGroup } from '../models/login-form.utils';
         <p class="supporting-copy">
           Use your existing EGAairline credentials to continue into the protected workspace.
         </p>
+      </div>
+
+      <div class="status-slot success-slot" [class.active]="successMessage() !== null" aria-live="polite">
+        <span>{{ successMessage() ?? 'Registration success updates will appear here when available.' }}</span>
       </div>
 
       <div class="status-slot loading-slot" [class.active]="submitting()">
@@ -71,7 +76,7 @@ import { LoginFormControls, LoginFormGroup } from '../models/login-form.utils';
 
         <p class="secondary-copy">
           Need access?
-          <a class="placeholder-link" href="" (click)="preventPlaceholder($event)">Register</a>
+          <a routerLink="/register">Register</a>
         </p>
       </form>
     </section>
@@ -130,6 +135,11 @@ import { LoginFormControls, LoginFormGroup } from '../models/login-form.utils';
 
       .loading-slot.active {
         background: #ecf2ff;
+      }
+
+      .success-slot.active {
+        background: #edf8f1;
+        color: #1f6b47;
       }
 
       .validation-slot.active {
@@ -260,6 +270,12 @@ import { LoginFormControls, LoginFormGroup } from '../models/login-form.utils';
         line-height: 1.7;
       }
 
+      .secondary-copy a {
+        color: #27417f;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
       @keyframes loading-slide {
         0% {
           transform: translateX(-110%);
@@ -284,6 +300,7 @@ export class EnterpriseLoginCardComponent {
   readonly form = input.required<LoginFormGroup>();
   readonly submitting = input(false);
   readonly submitError = input<string | null>(null);
+  readonly successMessage = input<string | null>(null);
 
   readonly submitForm = output<void>();
 

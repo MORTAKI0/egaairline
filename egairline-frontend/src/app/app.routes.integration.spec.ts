@@ -67,6 +67,35 @@ describe('Flight route integration', () => {
     expect(harness.routeNativeElement?.textContent).toContain('Browse and search the EGAairline network');
   });
 
+  it('keeps /register public', async () => {
+    TestBed.configureTestingModule({
+      providers: [
+        provideHttpClient(),
+        provideLocationMocks(),
+        provideRouter(routes),
+        {
+          provide: FlightsApiService,
+          useValue: flightsApi
+        },
+        {
+          provide: AuthStateService,
+          useValue: {
+            initialize: () => Promise.resolve(),
+            isAuthenticated: signal(false),
+            isAdmin: signal(false),
+            token: signal(null),
+            currentUser: signal(null)
+          }
+        }
+      ]
+    });
+
+    const harness = await RouterTestingHarness.create();
+    await harness.navigateByUrl('/register');
+
+    expect(harness.routeNativeElement?.textContent).toContain('Create your account');
+  });
+
   it('redirects unauthenticated admin access to login', async () => {
     TestBed.configureTestingModule({
       providers: [

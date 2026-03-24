@@ -1,0 +1,58 @@
+<section class="login-shell">
+  <div class="login-content">
+    <section class="hero-panel">
+      <div class="hero-overlay" aria-hidden="true">
+        <span class="hero-orb primary"></span>
+        <span class="hero-orb secondary"></span>
+        <span class="hero-grid"></span>
+      </div>
+
+      <header class="brand-lockup">
+        <div class="brand-mark">EGA</div>
+        <div class="brand-copy">
+          <p>Client access</p>
+          <span>EGAairline platform</span>
+        </div>
+      </header>
+
+      <div class="hero-copy">
+        <p class="hero-kicker">Traveler booking workspace</p>
+        <h1>Register once and keep your booking flow inside the protected client area.</h1>
+        <p class="hero-supporting">
+          Create a client account with the same focused, secure experience used across the current
+          EGAairline auth flow.
+        </p>
+      </div>
+
+      <div class="hero-metrics" aria-label="Registration highlights">
+        <article class="metric-card">
+          <span class="metric-value">Client</span>
+          <p>Registration creates a client account only, aligned with the current auth contract.</p>
+        </article>
+
+        <article class="metric-card">
+          <span class="metric-value">Secure</span>
+          <p>Password rules mirror the backend validation before the request is submitted.</p>
+        </article>
+
+        <article class="metric-card">
+          <span class="metric-value">Next</span>
+          <p>After success, sign in through the existing login flow to enter the app.</p>
+        </article>
+      </div>
+    </section>
+
+    <aside class="auth-panel">
+      <div class="auth-panel-inner">
+        <app-enterprise-register-card
+          [form]="registerForm"
+          [submitting]="isSubmitting()"
+          [submitError]="submitError()"
+          (submitForm)="submit()"
+        />
+      </div>
+
+      <app-auth-footer-links />
+    </aside>
+  </div>
+</section>

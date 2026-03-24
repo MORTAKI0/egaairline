@@ -129,4 +129,42 @@ describe('LoginPageComponent', () => {
     expect(authState.resolvePostLoginUrl).toHaveBeenCalledWith('/app/bookings');
     expect(navigateByUrl).toHaveBeenCalledWith('/app/admin/flights');
   });
+
+  it('shows a transient success banner when registration redirects with the registered flag', async () => {
+    const authState = createAuthStateStub();
+    const navigate = vi.fn().mockResolvedValue(true);
+    const activatedRoute = {
+      snapshot: {
+        queryParamMap: convertToParamMap({ registered: '1' })
+      }
+    };
+
+    await TestBed.configureTestingModule({
+      imports: [LoginPageComponent],
+      providers: [
+        { provide: AuthStateService, useValue: authState },
+        {
+          provide: Router,
+          useValue: { navigate, navigateByUrl: vi.fn().mockResolvedValue(true) }
+        },
+        {
+          provide: ActivatedRoute,
+          useValue: activatedRoute
+        }
+      ]
+    }).compileComponents();
+
+    const fixture = TestBed.createComponent(LoginPageComponent);
+    const component = fixture.componentInstance;
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(component.successMessage()).toBe('Account created. Please sign in.');
+    expect(navigate).toHaveBeenCalledWith([], {
+      relativeTo: activatedRoute,
+      queryParams: { registered: null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true
+    });
+  });
 });

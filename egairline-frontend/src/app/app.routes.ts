@@ -12,7 +12,13 @@ export const routes: Routes = [
   },
   {
     path: 'login',
-    loadChildren: () => import('./features/auth/routes/auth.routes')
+    loadComponent: () =>
+      import('./features/auth/pages/login-page.component').then((m) => m.LoginPageComponent)
+  },
+  {
+    path: 'register',
+    loadComponent: () =>
+      import('./features/auth/pages/register-page.component').then((m) => m.RegisterPageComponent)
   },
   {
     path: 'flights',

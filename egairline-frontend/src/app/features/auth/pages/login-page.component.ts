@@ -28,10 +28,12 @@ export class LoginPageComponent {
 
   readonly isSubmitting = signal(false);
   readonly submitError = signal<string | null>(null);
+  readonly successMessage = signal<string | null>(null);
 
   readonly loginForm = createLoginForm(this.formBuilder.nonNullable);
 
   constructor() {
+    void this.consumeRegistrationSuccessFlag();
     void this.redirectAuthenticatedUser();
   }
 
@@ -75,24 +77,48 @@ export class LoginPageComponent {
   }
 
   private mapErrorMessage(error: HttpErrorResponse): string {
-    const backendError = error.error as Partial<AuthError> | null;
+    const backendMessage = this.extractBackendMessage(error);
 
     if (error.status === 400) {
-      return backendError?.message ?? 'Please review the form and try again.';
+      return backendMessage ?? 'Please review the form and try again.';
     }
 
     if (error.status === 401) {
-      return backendError?.message ?? 'Invalid credentials or expired session.';
+      return backendMessage ?? 'Invalid credentials or expired session.';
     }
 
     if (error.status === 409) {
-      return backendError?.message ?? 'This account cannot be processed right now.';
+      return backendMessage ?? 'This account cannot be processed right now.';
     }
 
     if (error.status >= 500) {
       return 'The service is temporarily unavailable. Please try again later.';
     }
 
-    return backendError?.message ?? 'Unable to sign in right now.';
+    return backendMessage ?? 'Unable to sign in right now.';
+  }
+
+  private async consumeRegistrationSuccessFlag(): Promise<void> {
+    if (this.route.snapshot.queryParamMap.get('registered') !== '1') {
+      return;
+    }
+
+    this.successMessage.set('Account created. Please sign in.');
+
+    await this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { registered: null },
+      queryParamsHandling: 'merge',
+      replaceUrl: true
+    });
+  }
+
+  private extractBackendMessage(error: HttpErrorResponse): string | null {
+    if (error.error && typeof error.error === 'object' && 'message' in error.error) {
+      const message = (error.error as Partial<AuthError>).message;
+      return typeof message === 'string' ? message : null;
+    }
+
+    return null;
   }
 }
