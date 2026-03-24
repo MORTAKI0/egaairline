@@ -4,11 +4,11 @@ import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
+import { from } from 'rxjs';
 
 import { AuthStateService } from '../../../core/auth/auth-state.service';
 import { AuthFooterLinksComponent } from '../components/auth-footer-links.component';
 import { EnterpriseLoginCardComponent } from '../components/enterprise-login-card.component';
-import { AuthApiService } from '../data-access/auth-api.service';
 import { AuthError } from '../models/auth-error.model';
 import { createLoginForm } from '../models/login-form.utils';
 import { LoginRequest } from '../models/login-request.model';
@@ -21,7 +21,6 @@ import { LoginRequest } from '../models/login-request.model';
 })
 export class LoginPageComponent {
   private readonly formBuilder = inject(FormBuilder);
-  private readonly authApi = inject(AuthApiService);
   private readonly authState = inject(AuthStateService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
@@ -47,13 +46,13 @@ export class LoginPageComponent {
 
     const { email, password } = this.loginForm.getRawValue();
     const payload: LoginRequest = { email, password };
-    this.authApi
-      .login(payload)
+    from(this.authState.createAuthenticatedSession(payload))
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
-        next: (response) => {
-          this.authState.loginSuccess(response);
-          void this.router.navigateByUrl(this.getReturnUrl());
+        next: () => {
+          void this.router.navigateByUrl(
+            this.authState.resolvePostLoginUrl(this.route.snapshot.queryParamMap.get('returnUrl'))
+          );
         },
         error: (error: HttpErrorResponse) => {
           this.submitError.set(this.mapErrorMessage(error));
@@ -69,13 +68,10 @@ export class LoginPageComponent {
     await this.authState.initialize();
 
     if (this.authState.isAuthenticated()) {
-      await this.router.navigateByUrl('/app');
+      await this.router.navigateByUrl(
+        this.authState.resolvePostLoginUrl(this.route.snapshot.queryParamMap.get('returnUrl'))
+      );
     }
-  }
-
-  private getReturnUrl(): string {
-    const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-    return returnUrl?.startsWith('/') ? returnUrl : '/app';
   }
 
   private mapErrorMessage(error: HttpErrorResponse): string {
