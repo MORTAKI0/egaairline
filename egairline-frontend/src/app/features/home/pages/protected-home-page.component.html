@@ -1,0 +1,38 @@
+<section class="app-shell">
+  <section class="welcome-panel">
+    <p class="eyebrow">Protected app</p>
+    <h1>Welcome back</h1>
+    <p>
+      This authenticated home confirms route protection, token restoration, and backend-backed
+      user context through <code>/me</code>.
+    </p>
+  </section>
+
+  @if (currentUser(); as user) {
+    <section class="user-panel">
+      <article>
+        <span>Email</span>
+        <strong>{{ user.email }}</strong>
+      </article>
+
+      <article>
+        <span>Role</span>
+        <strong>{{ user.role }}</strong>
+      </article>
+    </section>
+  }
+
+  <section class="placeholder-grid">
+    @for (card of cards(); track card.title) {
+      <article>
+        <p>{{ card.link ? 'Available now' : 'Coming soon' }}</p>
+        <h2>{{ card.title }}</h2>
+        <span>{{ card.description }}</span>
+
+        @if (card.link) {
+          <a class="card-link" [routerLink]="card.link">{{ card.cta }}</a>
+        }
+      </article>
+    }
+  </section>
+</section>

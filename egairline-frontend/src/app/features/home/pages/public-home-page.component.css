@@ -1,0 +1,13 @@
+.landing-page {
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+.hero-shell {
+  background: var(--ega-navy);
+}
+
+.content-shell {
+  background: white;
+  padding-bottom: 3rem;
+}

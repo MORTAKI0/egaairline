@@ -1,0 +1,55 @@
+.app-navbar {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ega-navy);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.app-link,
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.15rem;
+  font-weight: 600;
+}
+
+.app-link {
+  background: #edf2ff;
+  color: var(--ega-navy);
+}
+
+.app-link.active {
+  background: var(--ega-blue);
+  color: white;
+}
+
+button {
+  background: var(--ega-navy);
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .app-navbar {
+    width: min(100% - 1.5rem, 1120px);
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

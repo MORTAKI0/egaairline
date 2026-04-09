@@ -1,0 +1,243 @@
+.login-shell {
+  min-height: 100vh;
+  background: #eef1f4;
+}
+
+.login-content {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(24rem, 0.92fr);
+}
+
+.hero-panel {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-content: space-between;
+  min-height: 100vh;
+  padding: 2rem 2.25rem 2.25rem;
+  background:
+    linear-gradient(180deg, rgba(5, 13, 41, 0.32), rgba(5, 13, 41, 0.58)),
+    radial-gradient(circle at top left, rgba(144, 185, 255, 0.26), transparent 32%),
+    linear-gradient(135deg, #08153d 0%, #0b214f 44%, #163669 100%);
+  color: #ffffff;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.hero-orb.primary {
+  top: 8%;
+  left: -10%;
+  width: 22rem;
+  height: 22rem;
+  background: radial-gradient(circle, rgba(156, 188, 255, 0.24), rgba(156, 188, 255, 0));
+}
+
+.hero-orb.secondary {
+  right: -12%;
+  bottom: 18%;
+  width: 28rem;
+  height: 28rem;
+  background: radial-gradient(circle, rgba(61, 109, 201, 0.28), rgba(61, 109, 201, 0));
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 4.5rem 4.5rem;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75), transparent 86%);
+}
+
+.brand-lockup {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: #ffffff;
+}
+
+.brand-mark {
+  width: 3rem;
+  height: 3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.brand-copy {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.brand-copy p,
+.brand-copy span {
+  margin: 0;
+}
+
+.brand-copy p {
+  color: rgba(232, 239, 255, 0.72);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.brand-copy span {
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+  align-self: end;
+  max-width: 35rem;
+  margin-top: 6rem;
+}
+
+.hero-kicker {
+  margin: 0;
+  color: rgba(226, 234, 255, 0.76);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-size: clamp(2.7rem, 4.8vw, 4.9rem);
+  line-height: 0.96;
+  max-width: 11ch;
+}
+
+.hero-supporting {
+  margin: 0;
+  max-width: 34rem;
+  color: rgba(231, 238, 255, 0.74);
+  line-height: 1.8;
+}
+
+.hero-metrics {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.metric-card {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem 1rem 1.1rem;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.metric-value {
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.metric-card p {
+  margin: 0;
+  color: rgba(232, 239, 255, 0.74);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.metric-card code {
+  font-size: 0.84rem;
+}
+
+.auth-panel {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: 100vh;
+  padding: 2.5rem clamp(1.25rem, 3vw, 3rem);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(247, 249, 252, 0.98)),
+    #f7f9fb;
+}
+
+.auth-panel-inner {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+}
+
+@media (max-width: 1080px) {
+  .login-content {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-panel {
+    min-height: auto;
+    gap: 3rem;
+    padding: 1.5rem 1.25rem 2rem;
+  }
+
+  .hero-copy {
+    margin-top: 2rem;
+    max-width: none;
+  }
+
+  .hero-copy h1 {
+    max-width: 12ch;
+  }
+
+  .hero-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-panel {
+    min-height: auto;
+    padding: 1.5rem 1.25rem 2rem;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-panel,
+  .auth-panel {
+    padding-inline: 1rem;
+  }
+
+  .brand-lockup {
+    gap: 0.75rem;
+  }
+
+  .hero-copy h1 {
+    max-width: none;
+    font-size: clamp(2.2rem, 12vw, 3.2rem);
+  }
+}
